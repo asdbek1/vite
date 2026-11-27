@@ -1,12 +1,13 @@
-
 import React from "react";
-import TodoList from "./components/TodoLIst";
-
+import Fetch from "./components/Fetch";
 const App = () => {
   return (
-    <div>
-      <TodoList />
-    </div>
+    <>
+      <Fetch />
+      <div>
+        
+      </div>
+    </>
   );
 };
 
