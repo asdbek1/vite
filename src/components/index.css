@@ -5,122 +5,74 @@
     list-style: none;
 }
 
-body {
-    background-image: url(https://gifdb.com/images/thumbnail/red-anime-eyes-dbh7qqfo0opzwvn5.gif);
-    background-size: cover;
-    background-repeat: no-repeat;
-}
-
-.container {
-    width: 100%;
-    min-height: 100vh;
-    padding: 40px 20px;
-}
-
-
-/* From Uiverse.io by nathann09 */
-
-.form {
-    background-color: #fff;
-    display: block;
-    padding: 1rem;
-    max-width: 350px;
-    border-radius: 0.5rem;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-.form-title {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-    font-weight: 600;
+h1 {
     text-align: center;
-    color: #000;
+    margin: 30px;
+    color: black;
 }
 
-.input-container {
-    position: relative;
-}
-
-.input-container input,
-.form button {
-    outline: none;
-    border: 1px solid #e5e7eb;
-    margin: 8px 0;
-}
-
-.input-container input {
-    background-color: #fff;
-    padding: 1rem;
-    padding-right: 3rem;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    width: 300px;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-}
-
-.submit {
-    display: block;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-    background-color: #4F46E5;
-    color: #ffffff;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-    width: 100%;
-    border-radius: 0.5rem;
-    text-transform: uppercase;
-}
-
-.signup-link {
-    color: #6B7280;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    text-align: center;
-}
-
-.signup-link a {
-    text-decoration: underline;
-}
-
-.todo-card {
-    width: 200px;
-    min-height: 100px;
-    padding: 10px;
-    background: #171717;
-    border: 1px solid #444;
-    border-radius: 8px;
+.inp {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
     gap: 15px;
-    list-style: none;
+    margin: 30px;
+    flex-wrap: wrap;
 }
 
-.todo-title {
+.inp input {
+    width: 250px;
+    padding: 12px;
+    border: 3px solid blue;
+    border-radius: 8px;
+}
+
+.inp button {
+    padding: 12px 20px 0px 0px;
+    background-color: #2563eb;
     color: white;
-    font-size: 18px;
+    border: none;
+    border-radius: 8px;
     cursor: pointer;
 }
 
-.completed {
-    color: gray;
-    text-decoration: line-through;
-}
-
-.todo-actions {
-    display: flex;
-    gap: 5px;
-}
-
-.edit-btn,
-.delete-btn {
-    background: red;
-    color: white;
-    padding: 7px 12px;
-    border-radius: 5px;
+.inp select {
+    padding: 12px;
+    border: 3px solid black;
+    border-radius: 8px;
     cursor: pointer;
+}
+
+.cardlar {
+    width: 250px;
+    display: inline-block;
+    margin: 15px;
+}
+
+.cardlar a {
+    text-decoration: none;
+    color: black;
+}
+
+.card {
+    width: 100%;
+    height: 380px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 12px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-top: 10px;
+    color: #222;
 }

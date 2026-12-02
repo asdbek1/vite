@@ -1,108 +1,106 @@
-        body {
-            background-image: url(https://cdn.pixabay.com/animation/2023/02/15/02/37/02-37-59-675_512.gif);
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-        
-        .form {
-            background-color: #fff;
-            display: block;
-            max-width: 350px;
-        }
-        
-        .form-title {
-            font-size: 12px;
-            line-height: 1px;
-            font-weight: 600;
-            text-align: center;
-            color: #000;
-        }
-        
-        .input-container {
-            position: relative;
-        }
-        
-        .input-container input,
-        .form button {
-            outline: none;
-            border: 1px solid #e5e7eb;
-        }
-        
-        .input-container input {
-            background-color: #fff;
-            width: 300px;
-        }
-        
-        .form-container {
-            width: 350px;
-            margin: 30px auto;
-        }
-        
-        .form {
-            padding: 20px;
-            border-radius: 10px;
-        }
-        
-        .form-title {
-            text-align: center;
-            font-size: 28px;
-        }
-        
-        .input-container input {
-            width: 100%;
-            height: 40px;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-        
-        .submit {
-            width: 100%;
-            height: 40px;
-            margin-top: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            background-color: green;
-            color: white;
-        }
-        
-        .todo-card {
-            width: 200px;
-            padding: 15px;
-        }
-        
-        ul.flex {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 20px;
-            list-style: none;
-        }
-        
-        ul.flex li {
-            width: 200px;
-            padding: 15px;
-            background-color: white;
-            border: 1px solid black;
-            border-radius: 10px;
-            margin: 5px;
-        }
-        
-        ul.flex li span {
-            color: black;
-            font-size: 18px;
-        }
-        
-        ul.flex li div {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        ul.flex li button {
-            padding: 7px 12px;
-            background-color: blue;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+}
+
+h1 {
+    text-align: center;
+    margin: 25px;
+}
+
+.inp {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px;
+}
+
+.inp input,
+.inp select,
+.inp button {
+    padding: 12px;
+    border: 2px solid blue;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.inp button {
+    background-color: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.inp button:hover {
+    background-color: blue;
+}
+
+.books-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.cardlar {
+    width: 250px;
+}
+
+.cardlar a {
+    text-decoration: none;
+    color: black;
+}
+
+.card {
+    width: 100%;
+    min-height: 420px;
+    padding: 15px;
+    background-color: white;
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.card h2 {
+    font-size: 18px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.card-img-top {
+    width: 100%;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-title {
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.btn-solid {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.theme-primary {
+    background-color: blue;
+    color: white;
+}

@@ -1,13 +1,17 @@
-
-import React from "react";
-import TodoList from "./components/TodoLIst";
+import React from 'react'
+import { Route, Routes } from 'react-router-dom'
+import DetailPage from './pages/DetailPage'
+import Books from './pages/Books'
 
 const App = () => {
   return (
-    <div>
-      <TodoList />
-    </div>
-  );
-};
+    <>
+    <Routes>
+      <Route path="/" element={<Books/>}  />
+      <Route path="/books/:id" element={<DetailPage/>}  />
+    </Routes>
+    </>
+  )
+}
 
 export default App;
