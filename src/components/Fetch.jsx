@@ -1,102 +1,104 @@
-
-import React from 'react'
-import { useState, useEffect } from 'react'
-import Loader from './Loader';
+import axios from "axios";
+import { useEffect, useRef, useState } from "react";
+import Loader from "./Loader";
 import './index.css';
 
 const Fetch = () => {
-    const [products, setProducts] = useState([]);
-    const [loading, SetLoading] = useState(true);
-    const [error, setError] = useState(null)
-    const [search, setSearch] = useState('');
-    const [category, setCategory] = useState('all');
-    const [sort, setSort] = useState('all');
+  const [books, setBooks] =
+    useState(JSON.parse(localStorage.getItem("data"))) || [];
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("inc");
+  const [languages, setLanguages] = useState("all");
+  const searchRef = useRef(null);
 
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const response = await fetch('https://dummyjson.com/products')
-                const data = await response.json();
-                console.log(data.products);
-                setProducts(data.products);
+  useEffect(() => {
+    const getBooks = async () => {
+      try {
+        setLoading(true);
 
-            } catch (error) {
-                console.error("Xatolik: ", error.message);
-                setError(error.message)
-            }
-            finally {
-                SetLoading(false)
-            }
-        }
-        fetchProducts()
-    }, [])
+        const response = await axios.get(
+          "https://openlibrary.org/search.json?q=harry+potter&limit=100",
+        );
 
-    const searchData = products.filter((item) =>
-        item.title.toLowerCase().includes(search.toLowerCase())
-    );
+        const data = await response.data;
 
-    const filterData = searchData.filter((item) =>
-        category === 'all' || item.category === category
-    );
+        setBooks(data.docs);
+        localStorage.setItem("data", JSON.stringify(data.docs));
+        setLoading(false)
+      } catch (error) {
+        console.log(error.message);
+      } finally {
+        console.log("The end");
+        setLoading(false);
+      }
+    };
 
-    const sortData = [...filterData];
+    getBooks();
+  }, []);
 
-    if (sort === 'past') {
-        sortData.sort((a, b) => a.price - b.price);
-    }
+  return (
+    <div>
 
-    if (sort === 'tepa') {
-        sortData.sort((a, b) => b.price - a.price);
-    }
+      <h1 className="p">Kitoblar ro'yxati</h1>
 
-    return (
-        <div>
-            <h1>Mahsulotlar ruyhati</h1>
+      {loading && <Loader />}
 
-            <div className='inp'>
-                <input
-                    type="text"
-                    placeholder='Ismini kiriting'
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+      {error && <p>{error}</p>}
 
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                    <option value="all">All narxlar</option>
-                    <option value="past">pastdan tepaga</option>
-                    <option value="tepa">tepadan pastga</option>
-                </select>
+      <div className="main">
+        <div className="controls">
 
-                <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                    <option value="all">All kategoriyalar</option>
-                    <option value="beauty">beauty</option>
-                    <option value="fragrances">fragrances</option>
-                    <option value="furniture">furniture</option>
-                    <option value="groceries">groceries</option>
-                </select>
-            </div>
+          <input
+            className="input-value"
+            type="text"
+            placeholder="Qidiring..."
+            value={search}
 
-            {loading && <Loader />}
+          />
 
-            {error && <p className='text-center text-red-500'>Xatolik yuz berdi</p>}
+          <select
+            className="filter"
+            value={languages}
 
-            <div>
-                {sortData.map((item) => {
-                    return (
-                        <div className="cardlar" key={item.id}>
-                            <div className='card'>
-                                <img src={item.images[0]} alt={item.title} />
-                                <h2>{item.title}</h2>
-                                <h2>{item.id}</h2>
-                                <h2>{item.category}</h2>
-                                <p>{item.price}</p>
-                            </div>
-                        </div>
-                    )
-                })}
-            </div>
+          >
+            <option value="all">All</option>
+            <option value="eng">English</option>
+            <option value="rus">Russian</option>
+            <option value="fre">French</option>
+          </select>
+
+          <select
+            className="sort"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            <option value="default">Saralash</option>
+            <option value="past-rating">Eski kitoblar</option>
+            <option value="tepa-rating">Yangi kitoblar</option>
+          </select>
+
         </div>
-    )
-}
+      </div>
 
-export default Fetch;
+      <div className="box">
+
+        {books.map((item, i) => (
+          <div className="card" key={i}>
+            <h2>{item.title}</h2>
+            <h2>{item.languages}</h2>
+
+            <h2>{item.first_publish_year}</h2>
+
+          </div>
+        ))}
+
+      </div>
+
+    </div>
+  )
+};
+
+
+export default Fetch
